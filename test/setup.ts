@@ -1,0 +1,38 @@
+import '@testing-library/jest-dom'
+
+// Mock WebGL context for testing
+HTMLCanvasElement.prototype.getContext = jest.fn(() => ({
+  canvas: {
+    width: 800,
+    height: 600,
+  },
+  drawingBufferWidth: 800,
+  drawingBufferHeight: 600,
+  getExtension: jest.fn(),
+  getParameter: jest.fn(),
+  createShader: jest.fn(),
+  shaderSource: jest.fn(),
+  compileShader: jest.fn(),
+  createProgram: jest.fn(),
+  attachShader: jest.fn(),
+  linkProgram: jest.fn(),
+  getProgramParameter: jest.fn(() => true),
+  useProgram: jest.fn(),
+  getUniformLocation: jest.fn(),
+  getAttribLocation: jest.fn(),
+  uniformMatrix4fv: jest.fn(),
+  viewport: jest.fn(),
+  clearColor: jest.fn(),
+  clear: jest.fn(),
+  enable: jest.fn(),
+  disable: jest.fn(),
+  depthFunc: jest.fn(),
+  blendFunc: jest.fn(),
+  bindBuffer: jest.fn(),
+  createBuffer: jest.fn(),
+  bufferData: jest.fn(),
+  vertexAttribPointer: jest.fn(),
+  enableVertexAttribArray: jest.fn(),
+  drawArrays: jest.fn(),
+  drawElements: jest.fn(),
+})) as jest.Mock
